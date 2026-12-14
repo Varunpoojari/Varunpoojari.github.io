@@ -8,7 +8,7 @@ interface Props {
 }
 const {
   title = person.name,
-  description = `${person.name} is an AI security engineer at RakFort in Dublin and an MSc Cyber Security graduate, contributing to Microsoft PyRIT, secfoo and SigmaHQ.`,
+  description = `${person.name} is an AI security engineer at RakFort in Dublin and an MSc Cyber Security graduate, contributing to Microsoft PyRIT, ONNX, 0DIN AI Scanner and SigmaHQ.`,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? person.siteUrl).href;
 const ogImage = new URL('og.png', Astro.site ?? person.siteUrl).href;

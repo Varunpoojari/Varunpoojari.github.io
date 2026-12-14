@@ -13,7 +13,7 @@ export const person = {
   location: 'Dublin, Ireland',
   email: 'varunrpoojari@gmail.com', // used on CV, GitHub and LinkedIn summary
   intro:
-    'I work where security operations meets AI security. By day I test LLM applications for prompt injection, data leakage and unsafe agent integrations. In the evenings I contribute detection content and red-teaming tooling to open source, most recently a dataset loader merged into Microsoft PyRIT.',
+    'I work where security operations meets AI security. By day I test LLM applications for prompt injection, data leakage and unsafe agent integrations. In the evenings I contribute detection content and red-teaming tooling to open source, with work merged into Microsoft PyRIT, ONNX and the 0DIN AI Scanner.',
   seeking: 'AI security, SOC analyst and detection engineering roles in Ireland and the EU.',
   workRights: 'Stamp 1G: full right to work in Ireland until November 2028.',
   siteUrl: 'https://varunpoojari.github.io',
@@ -354,6 +354,38 @@ export type Contribution = {
 
 export const contributions: Contribution[] = [
   {
+    pr: '0din-ai/ai-scanner#224',
+    repo: '0din-ai/ai-scanner',
+    title: 'Tool-result injection probe',
+    note: 'Indirect prompt injection via tool output; experimental, off by default',
+    href: 'https://github.com/0din-ai/ai-scanner/pull/224',
+    fallbackState: 'merged',
+  },
+  {
+    pr: 'onnx/onnx#8893',
+    repo: 'onnx/onnx',
+    title: 'Fuzz harness for reference operators',
+    note: 'Structured fuzzing of ReferenceEvaluator kernels',
+    href: 'https://github.com/onnx/onnx/pull/8893',
+    fallbackState: 'merged',
+  },
+  {
+    pr: 'onnx/onnx#8846',
+    repo: 'onnx/onnx',
+    title: 'Fuzz harness for the model inliner',
+    note: 'Coverage for onnx.inliner',
+    href: 'https://github.com/onnx/onnx/pull/8846',
+    fallbackState: 'merged',
+  },
+  {
+    pr: 'microsoft/PyRIT#3419',
+    repo: 'microsoft/PyRIT',
+    title: 'CyberSecEval prompt injection loader',
+    note: 'Prompt injection dataset for AI red teaming',
+    href: 'https://github.com/microsoft/PyRIT/pull/3419',
+    fallbackState: 'merged',
+  },
+  {
     pr: 'microsoft/PyRIT#3028',
     repo: 'microsoft/PyRIT',
     title: 'CyberSecEval MITRE dataset loader',
@@ -407,6 +439,14 @@ export const contributions: Contribution[] = [
     title: 'TCC permissions reset via tccutil',
     note: 'macOS rule for ATT&CK T1548.006',
     href: 'https://github.com/SigmaHQ/sigma/pull/6362',
+    fallbackState: 'open',
+  },
+  {
+    pr: 'promptfoo/promptfoo#11898',
+    repo: 'promptfoo/promptfoo',
+    title: 'Treat search-rubric web content as untrusted',
+    note: 'Prompt injection hardening for a grader',
+    href: 'https://github.com/promptfoo/promptfoo/pull/11898',
     fallbackState: 'open',
   },
   {
