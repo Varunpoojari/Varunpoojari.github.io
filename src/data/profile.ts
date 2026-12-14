@@ -362,6 +362,14 @@ export const contributions: Contribution[] = [
     fallbackState: 'merged',
   },
   {
+    pr: 'onnx/onnx#8944',
+    repo: 'onnx/onnx',
+    title: 'Fuzz harness for the remaining reference operators',
+    note: 'Further fuzzing coverage for ReferenceEvaluator',
+    href: 'https://github.com/onnx/onnx/pull/8944',
+    fallbackState: 'merged',
+  },
+  {
     pr: 'onnx/onnx#8893',
     repo: 'onnx/onnx',
     title: 'Fuzz harness for reference operators',
