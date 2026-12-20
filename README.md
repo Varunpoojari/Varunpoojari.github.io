@@ -107,7 +107,7 @@ After that, every push to `main` redeploys. You can also run the workflow by han
 - After a PR merges or you publish an article, nothing to do: both appear automatically.
 - After a new role, project or certification, edit `profile.ts` and push.
 - Every few months, run `npm outdated`, then `npm update`, then `npm run build`.
-- Once Sigma #6362 and awesome-honeypots #172 merge, their status marks update on their own.
+- Once Sigma #6362 merges, its status mark updates on its own.
 - Accessibility: the build was checked with axe-core (WCAG 2 A/AA, no violations in either theme), keyboard-only navigation and reduced-motion mode. Re-check after visual changes.
 
 ## Accessibility and performance notes

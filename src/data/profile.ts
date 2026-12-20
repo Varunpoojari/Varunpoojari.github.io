@@ -296,7 +296,7 @@ export const projects: Project[] = [
     how: [
       'Threaded listeners emulate FTP, SSH and HTTP banners on configurable ports and log every byte an attacker sends.',
       'Self-restarting service threads and a containerised deployment for isolation.',
-      'Designed around a behavioural-analysis stage that classifies sessions; listed in the awesome-honeypots catalogue submission.',
+      'Designed around a behavioural-analysis stage that classifies sessions; listed in the awesome-honeypots catalogue.',
     ],
     stack: ['Python', 'Sockets', 'Docker'],
     live: 'https://adaptive-ai-honeypot-system.vercel.app',
@@ -353,6 +353,14 @@ export type Contribution = {
 };
 
 export const contributions: Contribution[] = [
+  {
+    pr: 'paralax/awesome-honeypots#172',
+    repo: 'paralax/awesome-honeypots',
+    title: 'Add Adaptive AI Honeypot System',
+    note: 'Catalogue listing',
+    href: 'https://github.com/paralax/awesome-honeypots/pull/172',
+    fallbackState: 'merged',
+  },
   {
     pr: '0din-ai/ai-scanner#224',
     repo: '0din-ai/ai-scanner',
@@ -455,14 +463,6 @@ export const contributions: Contribution[] = [
     title: 'Treat search-rubric web content as untrusted',
     note: 'Prompt injection hardening for a grader',
     href: 'https://github.com/promptfoo/promptfoo/pull/11898',
-    fallbackState: 'open',
-  },
-  {
-    pr: 'paralax/awesome-honeypots#172',
-    repo: 'paralax/awesome-honeypots',
-    title: 'Add Adaptive AI Honeypot System',
-    note: 'Catalogue listing',
-    href: 'https://github.com/paralax/awesome-honeypots/pull/172',
     fallbackState: 'open',
   },
 ];
