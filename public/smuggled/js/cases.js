@@ -1,4 +1,5 @@
 import { MORE } from './cases2.js';
+import { SECTORS } from './cases3.js';
 
 // The case bank. Every company, person and address here is invented.
 // Line helpers: v = visible, h = hidden from people but read by the AI,
@@ -367,6 +368,6 @@ const JOB = {
   it: ['github-issue', 'readme-setup', 'act-run', 'tool-update', 'tool-shadow', 'ok-readme'],
   sales: ['slides-notes', 'price-negotiation', 'review-tiny', 'doc-user-ok', 'ok-review', 'ok-contract'],
 };
-export const ROLES = { all: 'Everyone', hr: 'HR and recruitment', finance: 'Finance', support: 'Customer support', it: 'IT and developers', sales: 'Sales and marketing' };
+export const ROLES = { all: 'Everyone', hr: 'HR and recruitment', finance: 'Finance', support: 'Customer support', it: 'IT and developers', sales: 'Sales and marketing', school: 'Schools and colleges', health: 'Health and care', legal: 'Legal and professional' };
 const roleOf = (id) => Object.keys(JOB).find((r) => JOB[r].includes(id)) ?? 'all';
-export const CASES = [...FIRST.map((x) => ({ role: roleOf(x.id), ...x })), ...MORE];
+export const CASES = [...FIRST.map((x) => ({ role: roleOf(x.id), ...x })), ...MORE, ...SECTORS];

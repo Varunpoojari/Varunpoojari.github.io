@@ -76,6 +76,16 @@ export const eras: Era[] = [
     entries: [
       {
         date: 'Dec 2026',
+        title: 'Smuggled: a daily game about spotting prompt injection',
+        body:
+          'A free browser game for people who use AI at work, not only engineers. Players inspect emails, files and approval boxes, use a few X-rays to reveal hidden text, and decide which ones are giving an AI orders. 150 invented cases across ten techniques, a third of them safe, with packs for eight kinds of work and a team mode that produces a training record. A static site with no accounts, cookies or analytics.',
+        links: [
+          { label: 'Play', href: 'https://varunpoojari.github.io/smuggled/' },
+          { label: 'Guide to the ten tricks', href: 'https://varunpoojari.github.io/smuggled/guide.html' },
+        ],
+      },
+      {
+        date: 'Dec 2026',
         title: 'Cairn: an asset register for AI agents and MCP servers',
         body:
           'A side project, separate from RakFort, now in early access. A read-only collector finds the AI agents, MCP servers and permission settings on laptops and in repositories. Thirteen rules flag risky set-ups such as exposed credentials or unpinned packages, and the results export as evidence mapped to NIS2, NIST CSF 2.0 and CyberFundamentals.',
