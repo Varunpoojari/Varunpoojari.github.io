@@ -346,7 +346,7 @@ export const projects: Project[] = [
   {
     repo: 'Malware-classification-system',
     name: 'Malware Classifier',
-    what: 'Separates malicious from benign binaries with machine learning.',
+    what: 'A learning project that classifies files by their raw bytes. Its stand-in samples are harmless, so it has no real detection score.',
     how: [
       'Extracts file size, Shannon entropy, byte-frequency and byte-sequence features from raw binaries.',
       'Trains a 100-tree Random Forest on scaled features and plots feature importance.',
