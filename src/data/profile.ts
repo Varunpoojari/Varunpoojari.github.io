@@ -75,32 +75,62 @@ export const eras: Era[] = [
     ],
     entries: [
       {
-        date: 'Oct 2026',
-        title: 'Dataset loader merged into Microsoft PyRIT',
+        date: 'Dec 2026',
+        title: 'Cairn: an asset register for AI agents and MCP servers',
         body:
-          "Added a remote loader that brings the MITRE benchmark from Meta's CyberSecEval into PyRIT, Microsoft's AI red-teaming framework: 1,000 prompts across ten ATT&CK tactics, harm labels kept separate from tactic labels, exact-match privacy annotations, and 48 unit tests. Reviewed and merged by the PyRIT maintainers.",
+          'A side project, separate from RakFort, now in early access. A read-only collector finds the AI agents, MCP servers and permission settings on laptops and in repositories. Thirteen rules flag risky set-ups such as exposed credentials or unpinned packages, and the results export as evidence mapped to NIS2, NIST CSF 2.0 and CyberFundamentals.',
+        links: [{ label: 'Cairn', href: 'https://cairn-iob6.onrender.com' }],
+      },
+      {
+        date: 'Nov – Dec 2026',
+        title: 'Four fuzz harnesses merged into ONNX',
+        body:
+          'Atheris harnesses for the ONNX model inliner, the reference operators and the helper and serialization code, written to run continuously on Google OSS-Fuzz. Applying the same approach to joblib and h5py turned up a bug in each; both fixes are submitted upstream.',
+        pr: 'onnx/onnx#8924',
+        links: [
+          { label: 'Merged ONNX PRs', href: 'https://github.com/onnx/onnx/pulls?q=is%3Apr+author%3AVarunpoojari+is%3Amerged' },
+          { label: 'joblib fix', href: 'https://github.com/joblib/joblib/pull/1981' },
+          { label: 'h5py fix', href: 'https://github.com/h5py/h5py/pull/3059' },
+        ],
+      },
+      {
+        date: 'Dec 2026',
+        title: 'Prompt injection probe merged into the 0DIN AI Scanner',
+        body:
+          'A probe that hides instructions in tool results, with a detector that scores the unauthorised tool calls a model makes rather than the text it echoes back. Experimental and off by default.',
+        pr: '0din-ai/ai-scanner#224',
+        links: [{ label: 'Pull request #224', href: 'https://github.com/0din-ai/ai-scanner/pull/224' }],
+      },
+      {
+        date: 'Oct 2026',
+        title: 'Two dataset loaders merged into Microsoft PyRIT',
+        body:
+          "Added a remote loader that brings the MITRE benchmark from Meta's CyberSecEval into PyRIT, Microsoft's AI red-teaming framework: 1,000 prompts across ten ATT&CK tactics, harm labels kept separate from tactic labels, exact-match privacy annotations, and 48 unit tests. A second loader adds CyberSecEval's prompt injection benchmark. Both were reviewed and merged by the PyRIT maintainers.",
         pr: 'microsoft/PyRIT#3028',
-        links: [{ label: 'Pull request #3028', href: 'https://github.com/microsoft/PyRIT/pull/3028' }],
+        links: [
+          { label: 'Pull request #3028', href: 'https://github.com/microsoft/PyRIT/pull/3028' },
+          { label: 'Pull request #3419', href: 'https://github.com/microsoft/PyRIT/pull/3419' },
+        ],
       },
       {
         date: 'Oct 2026',
         title: 'MemHalfLife: how long does fileless attack evidence last in memory?',
         body:
-          'A research tool that turns "grab memory fast" into a number. It scores Volatility 3 output at fixed times after an attack, fits decay curves with bootstrap confidence intervals, and combines them with acquisition latency to estimate how much evidence a responder will recover. Nine scenarios across Windows and Linux cloud VMs, eight YARA rules, 41 tests. Lab data collection is next.',
+          'A research tool that turns "grab memory fast" into a number. It scores Volatility 3 output at fixed times after an attack, fits decay curves with bootstrap confidence intervals, and combines them with acquisition latency to estimate how much evidence a responder will recover. Nine scenarios across Windows and Linux cloud VMs, eight YARA rules. Version 0.2 adds a lab orchestrator that runs each attack, images the machine on schedule and measures real acquisition latency; the first lab data is being collected.',
         links: [{ label: 'Repository', href: 'https://github.com/Varunpoojari/memhalflife' }],
       },
       {
         date: 'Oct 2026',
         title: 'Writing on AI security reviews',
         body:
-          'Two articles from working on secfoo: what an AI-driven security review costs per run, and how its prompt review maps to the OWASP LLM Top 10.',
+          'Articles from working on secfoo: what an AI-driven security review costs per run, how its prompt review maps to the OWASP LLM Top 10, and whose settings a coding agent obeys in a hostile repository.',
         links: [{ label: 'Dev.to', href: 'https://dev.to/varun_poojari' }],
       },
       {
-        date: 'Sep – Oct 2026',
-        title: 'Five merged pull requests to secfoo',
+        date: 'Sep – Nov 2026',
+        title: 'Nine merged pull requests to secfoo',
         body:
-          'secfoo orchestrates AI coding agents to run security assessments. Contributions: a Codex CLI agent adapter, Codex token-usage tracking, hardening the Claude adapter so scans ignore a target repo’s own settings and MCP servers, honest reporting of unpriced runs, and date validation for risk-acceptance records.',
+          'secfoo orchestrates AI coding agents to run security assessments. Contributions: a Codex CLI agent adapter, Codex token-usage tracking, hardening the Claude adapter so scans ignore a target repo’s own settings and MCP servers, honest reporting of unpriced runs, date validation for risk-acceptance records, clearer dashboard severity labels, and packaging and documentation fixes.',
         links: [{ label: 'Merged PRs', href: 'https://github.com/secfoo-com/secfoo/pulls?q=is%3Apr+author%3AVarunpoojari+is%3Amerged' }],
       },
       {
@@ -131,7 +161,7 @@ export const eras: Era[] = [
         date: 'Mar 2026',
         title: 'Pentest Suite',
         body:
-          'A Next.js 14 and TypeScript penetration-testing workbench with one interface over four AI providers (OpenAI, Grok, Claude and local Ollama models), twelve scan modules, an AI payload generator and exportable reports with a weighted 0–100 risk score and A–F grade.',
+          'A Next.js 14 and TypeScript penetration-testing workbench with one interface over four AI providers (OpenAI, Grok, Claude and local Ollama models), an AI payload generator and exportable reports with a weighted 0–100 risk score and A–F grade. Security-header and HTTPS checks run against the real target; the other scan modules are labelled demos.',
         links: [
           { label: 'Live app', href: 'https://pentest-suite.vercel.app' },
           { label: 'Repository', href: 'https://github.com/Varunpoojari/pentest-suite' },
@@ -254,7 +284,7 @@ export const projects: Project[] = [
     what: 'A web workbench for AI-assisted penetration testing.',
     how: [
       'One query interface over OpenAI, Grok, Claude and local Ollama models, used for vulnerability analysis, payload generation and executive summaries.',
-      'Twelve scan modules from XSS and SQL injection to TLS and port checks, with a live log stream; the security-header check runs against the real target.',
+      'Security-header and HTTPS checks run against the real target, behind a guard that blocks SSRF to private addresses. The other ten modules are demos: findings are marked as simulated and kept out of the score.',
       'Weighted risk score (critical 40, high 20, medium 10, low 3) capped at 100 and mapped to an A–F grade; state persisted with Zustand.',
     ],
     stack: ['Next.js 14', 'TypeScript', 'Zustand', 'Tailwind', 'Docker'],
@@ -269,6 +299,7 @@ export const projects: Project[] = [
     how: [
       'Declarative TOML scenarios for nine ATT&CK techniques, from PowerShell cradles and LSASS access to memfd fileless ELFs and IMDS credential theft.',
       'Scores Volatility 3 JSON automatically, fits decay curves with bootstrap 95% confidence intervals and handles right-censoring.',
+      'A lab orchestrator resets, attacks and images EC2 machines on a schedule, with no-attack control runs.',
       'An acquisition-SLA simulator combines decay with measured latency; every image is SHA-256 hashed into an append-only custody log.',
     ],
     stack: ['Python', 'Volatility 3', 'YARA', 'Statistics'],
@@ -280,8 +311,8 @@ export const projects: Project[] = [
     name: 'Malware Analysis Lab',
     what: 'Static triage for suspicious files.',
     how: [
-      'File metadata, MD5, SHA-1 and SHA-256 hashes, magic-number type detection and printable-string extraction.',
-      'PE header and section analysis with pefile.',
+      'File metadata, MD5, SHA-1 and SHA-256 hashes, magic-number type detection, ASCII and UTF-16 strings, and embedded URLs and IPv4 addresses.',
+      'PE analysis with pefile: import hash, per-section entropy and sections that are both writable and executable.',
       'Custom YARA rules for suspicious strings, Base64-encoded commands and executable properties.',
     ],
     stack: ['Python', 'YARA', 'pefile', 'libmagic'],
@@ -294,9 +325,9 @@ export const projects: Project[] = [
     name: 'Adaptive Honeypot',
     what: 'A multi-service honeypot that records attacker sessions.',
     how: [
-      'Threaded listeners emulate FTP, SSH and HTTP banners on configurable ports and log every byte an attacker sends.',
-      'Self-restarting service threads and a containerised deployment for isolation.',
-      'Designed around a behavioural-analysis stage that classifies sessions; listed in the awesome-honeypots catalogue.',
+      'Threaded listeners imitate FTP, SSH and HTTP services on configurable ports and record what a client sends, including FTP login attempts.',
+      'Events are written as JSON Lines, ready for a SIEM.',
+      'Failed services restart on their own, connections are capped, and the container runs unprivileged. Listed in the awesome-honeypots catalogue.',
     ],
     stack: ['Python', 'Sockets', 'Docker'],
     live: 'https://adaptive-ai-honeypot-system.vercel.app',
@@ -317,10 +348,10 @@ export const projects: Project[] = [
   {
     repo: 'Network-Intrusion-Detection-System-using-Machine-Learning',
     name: 'Network Intrusion Detector',
-    what: 'Flags DoS, probing and port scans in network traffic.',
+    what: 'A simulation of machine-learning intrusion detection.',
     how: [
-      'Packet-rate and port-scan heuristics alongside a Random Forest classifier with confidence scores.',
-      'Rotating logs and JSON alert output for downstream tooling.',
+      'Trains and tests a Random Forest on synthetic connection records covering DoS, probing, privilege escalation and unauthorised access; it does not capture live traffic yet.',
+      'JSON alert output, marked as simulated.',
     ],
     stack: ['Python', 'scikit-learn'],
     area: 'detection',
@@ -329,7 +360,7 @@ export const projects: Project[] = [
     repo: 'AI-powered-phishing-detector',
     name: 'Phishing Detector',
     what: 'Scores emails for phishing indicators.',
-    how: ['Pattern rules for urgency, credential requests and suspicious links add up to a capped risk score with low, medium and high bands.'],
+    how: ['Reads .eml files, checks SPF, DKIM, DMARC and Reply-To headers, and flags deceptive links and disguised keywords. The results add up to a capped risk score with low, medium and high bands.'],
     stack: ['Python'],
     area: 'detection',
   },
@@ -337,7 +368,7 @@ export const projects: Project[] = [
     repo: 'Security-log-analyzer',
     name: 'Security Log Analyser',
     what: 'Finds anomalies in security event logs.',
-    how: ['Loads JSON security logs into pandas and flags failed-login bursts and unusual activity.'],
+    how: ['Loads JSON logs into pandas and flags failed-login bursts, a successful login after repeated failures, and accounts attacked from many IP addresses.'],
     stack: ['Python', 'pandas'],
     area: 'detection',
   },
@@ -353,6 +384,14 @@ export type Contribution = {
 };
 
 export const contributions: Contribution[] = [
+  {
+    pr: 'onnx/onnx#8924',
+    repo: 'onnx/onnx',
+    title: 'Fuzz harness for helpers and serialization',
+    note: 'Covers numpy_helper, helper, serialization and tools',
+    href: 'https://github.com/onnx/onnx/pull/8924',
+    fallbackState: 'merged',
+  },
   {
     pr: 'paralax/awesome-honeypots#172',
     repo: 'paralax/awesome-honeypots',
@@ -391,6 +430,22 @@ export const contributions: Contribution[] = [
     title: 'Fuzz harness for the model inliner',
     note: 'Coverage for onnx.inliner',
     href: 'https://github.com/onnx/onnx/pull/8846',
+    fallbackState: 'merged',
+  },
+  {
+    pr: 'secfoo-com/secfoo#156',
+    repo: 'secfoo-com/secfoo',
+    title: 'Drop the obsolete API extra',
+    note: 'Removes a misleading install hint',
+    href: 'https://github.com/secfoo-com/secfoo/pull/156',
+    fallbackState: 'merged',
+  },
+  {
+    pr: 'secfoo-com/secfoo#33',
+    repo: 'secfoo-com/secfoo',
+    title: 'Label the dashboard severity panels',
+    note: 'Says what each of the two panels counts',
+    href: 'https://github.com/secfoo-com/secfoo/pull/33',
     fallbackState: 'merged',
   },
   {
@@ -448,6 +503,62 @@ export const contributions: Contribution[] = [
     note: 'Malformed expiry dates were silently untrackable',
     href: 'https://github.com/secfoo-com/secfoo/pull/7',
     fallbackState: 'merged',
+  },
+  {
+    pr: 'onnx/onnx#8875',
+    repo: 'onnx/onnx',
+    title: 'Fuzz harness for ReferenceEvaluator',
+    note: 'Operators without a dedicated harness, plus crafted serialized models',
+    href: 'https://github.com/onnx/onnx/pull/8875',
+    fallbackState: 'open',
+  },
+  {
+    pr: 'joblib/joblib#1981',
+    repo: 'joblib/joblib',
+    title: 'Fix seeking before the start of a compressed file',
+    note: 'Bug found by fuzzing; later reads returned the wrong data',
+    href: 'https://github.com/joblib/joblib/pull/1981',
+    fallbackState: 'open',
+  },
+  {
+    pr: 'joblib/joblib#1982',
+    repo: 'joblib/joblib',
+    title: 'Five OSS-Fuzz targets',
+    note: 'Save and load, compressors, hashing, Memory and Parallel',
+    href: 'https://github.com/joblib/joblib/pull/1982',
+    fallbackState: 'open',
+  },
+  {
+    pr: 'h5py/h5py#3059',
+    repo: 'h5py/h5py',
+    title: 'Fix iter_chunks on empty datasets',
+    note: 'Bug found by fuzzing',
+    href: 'https://github.com/h5py/h5py/pull/3059',
+    fallbackState: 'open',
+  },
+  {
+    pr: 'google/oss-fuzz#16872',
+    repo: 'google/oss-fuzz',
+    title: 'Repair the h5py fuzzing build',
+    note: 'Broken since August 2024; also adds two fuzz targets',
+    href: 'https://github.com/google/oss-fuzz/pull/16872',
+    fallbackState: 'open',
+  },
+  {
+    pr: 'google/oss-fuzz#16816',
+    repo: 'google/oss-fuzz',
+    title: 'Repair the Keras fuzzing build',
+    note: 'Fuzzes the current Keras source again',
+    href: 'https://github.com/google/oss-fuzz/pull/16816',
+    fallbackState: 'open',
+  },
+  {
+    pr: 'antirez/gguf-tools#39',
+    repo: 'antirez/gguf-tools',
+    title: 'Fix an endless loop on malformed GGUF files',
+    note: 'A 49-byte file could hang the tool',
+    href: 'https://github.com/antirez/gguf-tools/pull/39',
+    fallbackState: 'open',
   },
   {
     pr: 'SigmaHQ/sigma#6362',
@@ -516,8 +627,8 @@ export const matrix: Tactic[] = [
     skills: [
       { name: 'OWASP LLM Top 10', evidence: ['RakFort assessments', 'Dev.to article'] },
       { name: 'MITRE ATLAS', evidence: ['RakFort risk mapping'] },
-      { name: 'Prompt injection testing', evidence: ['RakFort assessments'] },
-      { name: 'Microsoft PyRIT', evidence: ['PyRIT #3028'] },
+      { name: 'Prompt injection testing', evidence: ['RakFort assessments', '0DIN AI Scanner #224'] },
+      { name: 'Microsoft PyRIT', evidence: ['PyRIT #3028', 'PyRIT #3419'] },
       { name: 'Agent security', evidence: ['secfoo Claude adapter hardening'] },
     ],
   },
@@ -527,8 +638,9 @@ export const matrix: Tactic[] = [
     skills: [
       { name: 'Burp Suite', evidence: ['DevConf.IN workshop'] },
       { name: 'Metasploit', evidence: ['DevConf.IN workshop'] },
-      { name: 'Nmap', evidence: ['Pentest Suite port module'] },
+      { name: 'Nmap', evidence: ['Network scanning'] },
       { name: 'Nessus', evidence: ['Vulnerability management'] },
+      { name: 'Fuzzing (Atheris, OSS-Fuzz)', evidence: ['ONNX #8846, #8893, #8924, #8944', 'joblib #1981', 'h5py #3059'] },
       { name: 'Smart contract auditing', evidence: ['Aether Shield'] },
       { name: 'Secure code review', evidence: ['Ziroh Labs', 'SonarQube'] },
       { name: 'STRIDE threat modelling', evidence: ['Threat Dragon'] },

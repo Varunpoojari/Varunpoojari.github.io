@@ -11,14 +11,30 @@
     "pentest-suite": { "name": "pentest-suite", "stars": 0, "forks": 0, "language": "TypeScript", "pushedAt": "2026-09-28T11:04:27Z", "topics": ["cybersecurity", "llm", "nextjs", "owasp", "penetration-testing", "typescript", "vulnerability-scanner"] }
   },
   "prs": {
-    "secfoo-com/secfoo#30": { "key": "secfoo-com/secfoo#30", "state": "merged", "updatedAt": "2026-10-15T21:18:18Z" },
-    "microsoft/PyRIT#3028": { "key": "microsoft/PyRIT#3028", "state": "merged", "updatedAt": "2026-10-12T06:11:42Z" },
-    "secfoo-com/secfoo#26": { "key": "secfoo-com/secfoo#26", "state": "merged", "updatedAt": "2026-10-03T09:44:27Z" },
-    "SigmaHQ/sigma#6362": { "key": "SigmaHQ/sigma#6362", "state": "open", "updatedAt": "2026-10-01T03:30:33Z" },
-    "secfoo-com/secfoo#21": { "key": "secfoo-com/secfoo#21", "state": "merged", "updatedAt": "2026-10-01T19:57:20Z" },
+    "onnx/onnx#8924": { "key": "onnx/onnx#8924", "state": "merged", "updatedAt": "2026-12-21T21:45:04Z" },
     "paralax/awesome-honeypots#172": { "key": "paralax/awesome-honeypots#172", "state": "merged", "updatedAt": "2026-12-20T16:09:56Z" },
+    "0din-ai/ai-scanner#224": { "key": "0din-ai/ai-scanner#224", "state": "merged", "updatedAt": "2026-12-13T05:34:10Z" },
+    "onnx/onnx#8944": { "key": "onnx/onnx#8944", "state": "merged", "updatedAt": "2026-12-14T04:55:10Z" },
+    "onnx/onnx#8893": { "key": "onnx/onnx#8893", "state": "merged", "updatedAt": "2026-12-07T07:12:11Z" },
+    "onnx/onnx#8846": { "key": "onnx/onnx#8846", "state": "merged", "updatedAt": "2026-11-20T16:23:06Z" },
+    "secfoo-com/secfoo#156": { "key": "secfoo-com/secfoo#156", "state": "merged", "updatedAt": "2026-11-20T12:15:49Z" },
+    "secfoo-com/secfoo#33": { "key": "secfoo-com/secfoo#33", "state": "merged", "updatedAt": "2026-11-01T18:57:51Z" },
+    "microsoft/PyRIT#3419": { "key": "microsoft/PyRIT#3419", "state": "merged", "updatedAt": "2026-10-22T17:40:56Z" },
+    "microsoft/PyRIT#3028": { "key": "microsoft/PyRIT#3028", "state": "merged", "updatedAt": "2026-10-12T06:11:42Z" },
+    "secfoo-com/secfoo#30": { "key": "secfoo-com/secfoo#30", "state": "merged", "updatedAt": "2026-10-15T21:18:18Z" },
+    "secfoo-com/secfoo#26": { "key": "secfoo-com/secfoo#26", "state": "merged", "updatedAt": "2026-12-14T16:42:51Z" },
+    "secfoo-com/secfoo#21": { "key": "secfoo-com/secfoo#21", "state": "merged", "updatedAt": "2026-10-01T19:57:20Z" },
     "secfoo-com/secfoo#12": { "key": "secfoo-com/secfoo#12", "state": "merged", "updatedAt": "2026-09-21T16:55:10Z" },
-    "secfoo-com/secfoo#7": { "key": "secfoo-com/secfoo#7", "state": "merged", "updatedAt": "2026-09-16T20:21:29Z" }
+    "secfoo-com/secfoo#7": { "key": "secfoo-com/secfoo#7", "state": "merged", "updatedAt": "2026-09-16T20:21:29Z" },
+    "onnx/onnx#8875": { "key": "onnx/onnx#8875", "state": "open", "updatedAt": "2026-12-22T04:05:46Z" },
+    "joblib/joblib#1981": { "key": "joblib/joblib#1981", "state": "open", "updatedAt": "2026-12-20T09:38:31Z" },
+    "joblib/joblib#1982": { "key": "joblib/joblib#1982", "state": "open", "updatedAt": "2026-12-22T02:48:58Z" },
+    "h5py/h5py#3059": { "key": "h5py/h5py#3059", "state": "open", "updatedAt": "2026-12-20T04:22:26Z" },
+    "google/oss-fuzz#16872": { "key": "google/oss-fuzz#16872", "state": "open", "updatedAt": "2026-12-22T02:49:52Z" },
+    "google/oss-fuzz#16816": { "key": "google/oss-fuzz#16816", "state": "open", "updatedAt": "2026-12-21T21:38:07Z" },
+    "antirez/gguf-tools#39": { "key": "antirez/gguf-tools#39", "state": "open", "updatedAt": "2026-12-21T20:43:34Z" },
+    "SigmaHQ/sigma#6362": { "key": "SigmaHQ/sigma#6362", "state": "open", "updatedAt": "2026-11-05T18:02:46Z" },
+    "promptfoo/promptfoo#11898": { "key": "promptfoo/promptfoo#11898", "state": "open", "updatedAt": "2026-12-09T16:24:15Z" }
   },
   "articles": [
     {

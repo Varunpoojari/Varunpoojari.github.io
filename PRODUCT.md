@@ -45,7 +45,7 @@ Every claim points at evidence a visitor can open: live PR status, repositories,
 
 ## Evidence on Hand
 
-All in `src/data/profile.ts`: merged PRs (Microsoft PyRIT #3028, five secfoo PRs), SigmaHQ submission, MemHalfLife, Pentest Suite (live app), Springer ICACIS 2024 paper, DevConf.IN 2025 talk, certifications, TryHackMe top 2%. No testimonials or employer endorsements exist; do not invent any.
+All in `src/data/profile.ts`: merged PRs (two in Microsoft PyRIT, four in ONNX, 0DIN AI Scanner #224, nine in secfoo), SigmaHQ submission, MemHalfLife, Pentest Suite (live app), Springer ICACIS 2024 paper, DevConf.IN 2025 talk, certifications, TryHackMe top 2%. No testimonials or employer endorsements exist; do not invent any.
 
 ## Product Principles
 
