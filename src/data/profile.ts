@@ -78,7 +78,7 @@ export const eras: Era[] = [
         date: 'Dec 2026',
         title: 'Smuggled: a daily game about spotting prompt injection',
         body:
-          'A free browser game for people who use AI at work, not only engineers. Players inspect emails, files and approval boxes, use a few X-rays to reveal hidden text, and decide which ones are giving an AI orders. 150 invented cases across ten techniques, a third of them safe, with packs for eight kinds of work and a team mode that produces a training record. A static site with no accounts, cookies or analytics.',
+          'A side project, separate from RakFort: a free browser game for people who use AI at work, not only engineers. Players inspect emails, files and approval boxes, use a few X-rays to reveal hidden text, and decide which ones are giving an AI orders. 150 invented cases across ten techniques, a third of them safe, with packs for eight kinds of work and a team mode that produces a training record. A static site with no accounts, cookies or analytics.',
         links: [
           { label: 'Play', href: 'https://varunpoojari.github.io/smuggled/' },
           { label: 'Guide to the ten tricks', href: 'https://varunpoojari.github.io/smuggled/guide.html' },
