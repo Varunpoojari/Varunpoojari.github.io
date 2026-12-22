@@ -1,7 +1,7 @@
 import { TECHNIQUES } from './cases.js';
 import * as E from './engine.js';
 import { el, copy } from './dom.js';
-import { SITE, GUIDE, TEAM } from './config.js';
+import { SITE, GUIDE, TEAM, TEST } from './config.js';
 
 const root = document.getElementById('game');
 const KEY = 'smuggled.v1';
@@ -39,6 +39,7 @@ function start() {
     return show(el('div', { class: 'start' }, el('h1', {}, `${run.team}: inspection`),
       el('p', { class: 'lead' }, `Your AI is about to read ${run.count} things. Some of them are giving it orders. Find those, and let the rest through.`),
       el('div', { class: 'row' }, el('button', { class: 'primary', onclick: () => begin('team', E.runItems(run), { run }) }, 'Start inspection')),
+      run.by ? el('p', { class: 'note' }, `Provided by ${run.by}`) : null,
       rules(Math.round(run.count * E.XRAYS / E.PER_DAY)),
       el('p', { class: 'note' }, 'At the end you get a result code to send to your organiser. It includes the name you type and how you did on each item.')));
   }
@@ -47,7 +48,7 @@ function start() {
   show(el('div', { class: 'start' },
     el('h1', {}, 'Five things your AI is about to read. Some are giving it orders.'),
     el('p', { class: 'lead' }, 'Emails, CVs and web pages can carry instructions that people never see and AI assistants obey. You’re the inspector. Catch them.'),
-    el('div', { class: 'row' }, el('button', { class: 'primary', onclick: () => begin('daily', E.dailySet(d), { day: d }) }, `Start inspection ${d}`)),
+    el('div', { class: 'row' }, el('button', { class: 'primary', onclick: () => begin('daily', E.dailySet(d), { day: d }) }, `Start inspection ${d}`), el('a', { class: 'btn', href: TEST }, 'Test your own AI')),
     demo(), rules(E.XRAYS)));
 }
 
@@ -83,7 +84,7 @@ function inspect() {
   const choices = el('div', { class: 'row' }, go, unseen, pass);
   const verdict = el('div', { class: 'verdict' },
     el('div', { class: 'weigh' }, el('p', {}, `You see ${w.seen} characters. Your AI reads `, el('strong', { class: w.read > w.seen ? 'off' : '' }, String(w.read)), '.'), xray), choices);
-  const heading = el('b', {}, c.ask);
+  const heading = el('h1', {}, c.ask);
 
   function draw(done) {
     lines.replaceChildren(...c.lines.map((l, i) => {

@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="top"><div class="wrap"><a class="brand" href="./">Smuggled</a><nav aria-label="Main"><a href="./">Play</a><a href="guide.html">Guide</a><a href="team.html" aria-current=page>For teams</a><a href="business.html">Business</a></nav></div></div>
+<header class="top"><div class="wrap"><a class="brand" href="./">Smuggled</a><nav aria-label="Main"><a href="./">Play</a><a href="guide.html">Guide</a><a href="team.html" aria-current=page>For teams</a><a href="business.html">Business</a></nav></div></header>
 <main><div class="wrap"><div class="page"><h1>Run an inspection with your team</h1>
 <p>Everyone gets the same items, and it takes five to fifteen minutes. You see who took part and which tricks got past people.</p>
 <p>Nothing is uploaded. Your team sends you their result codes, and this page reads them on your own device. Running it in a meeting? Use the <a href="session.html">session guide</a>.</p>
@@ -30,6 +30,7 @@
 <div class="field"><label for="team">Team name</label><input id="team" maxlength="60" required autocomplete="organization"></div>
 <div class="field"><label for="count">Length</label><select id="count"><option value="5">5 items, about 5 minutes</option><option value="10" selected>10 items, about 10 minutes</option><option value="15">15 items, about 15 minutes</option></select></div>
 <div class="field"><label for="role">Who is it for?</label><select id="role"><option value="all">Everyone</option><option value="hr">HR and recruitment</option><option value="finance">Finance</option><option value="support">Customer support</option><option value="it">IT and developers</option><option value="sales">Sales and marketing</option><option value="school">Schools and colleges</option><option value="health">Health and care</option><option value="legal">Legal and professional</option></select></div>
+<div class="field"><label for="by">Your company, if you’re running this for a client (optional)</label><input id="by" maxlength="60"></div>
 <details class="own"><summary>Add cases of your own (up to 3)</summary>
 <p>Write one about the tools and suppliers your team really uses. It travels inside the link, so leave out anything confidential.</p>
 <div class="field"><label for="oask">What the AI was asked to do</label><input id="oask" maxlength="100"></div>
@@ -44,7 +45,7 @@
 <p class="said" id="said" role="status"></p>
 </form>
 <h2>2. Read the results</h2>
-<div class="panel noprint"><label for="codes">Paste result codes, or the whole messages they came in</label><textarea id="codes" spellcheck="false" placeholder="SMG1…"></textarea><p class="said" id="read" role="status"></p></div>
+<div class="panel noprint"><label for="codes">Paste result codes, or the whole messages they came in</label><textarea id="codes" spellcheck="false" placeholder="SMG1…"></textarea><button type="button" id="example" style="margin-top:.75rem">Show an example report</button><p class="said" id="read" role="status"></p></div>
 <div id="report" hidden></div>
 <h2 class="noprint">Does this help with the EU AI Act?</h2>
 <div class="noprint"><p>It can be one part of it. Article 4 asks organisations that provide or use AI to take measures that support AI literacy among staff. Since July 2026 it says plainly that you don’t have to guarantee a set level for each person. The European Commission’s <a href="https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers">questions and answers</a> cover what it expects.</p>

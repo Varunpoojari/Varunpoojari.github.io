@@ -152,25 +152,25 @@ const fromHex = (s) => {
   if (!/^([0-9a-f]{2})+$/.test(s)) throw new Error('bad token');
   return new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(s.match(/../g), (x) => parseInt(x, 16)));
 };
-export function encodeRun({ team, count, seed, role = 'all', own = [] }) {
-  return `run-${toHex(JSON.stringify([1, clean(team, 60), count, seed >>> 0, role, own]))}`;
+export function encodeRun({ team, count, seed, role = 'all', own = [], by = '' }) {
+  return `run-${toHex(JSON.stringify([1, clean(team, 60), count, seed >>> 0, role, own, clean(by, 60)]))}`;
 }
 export function decodeRun(str) {
   try {
     if (!str.startsWith('run-')) return null;
-    const [ver, team, count, seed, role = 'all', raw = []] = JSON.parse(fromHex(str.slice(4)));
+    const [ver, team, count, seed, role = 'all', raw = [], by = ''] = JSON.parse(fromHex(str.slice(4)));
     if (ver !== 1 || ![5, 10, 15].includes(count) || !Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) return null;
     if (!Object.hasOwn(ROLES, role) || !Array.isArray(raw) || raw.length > MAX_OWN) return null;
     const own = raw.map(ownCase);
     if (own.includes(null)) return null;
-    return { team: clean(team, 60) || 'Your team', count, seed, role, own };
+    return { team: clean(team, 60) || 'Your team', count, seed, role, own, by: clean(by, 60) };
   } catch { return null; }
 }
 
 const OUT = ['correct', 'close', 'missed', 'false-alarm'];
 export function encodeResult({ run, name, date, results }) {
   const body = enc({
-    v: 1, t: run.team, s: run.seed, n: clean(name, 60), d: date,
+    v: 1, t: run.team, s: run.seed, n: clean(name, 60), d: date, ...(run.by ? { b: run.by } : {}),
     r: results.map((r) => [r.id, OUT.indexOf(r.outcome), r.points]),
   });
   return `SMG1.${body}.${checksum(body)}`;
@@ -186,7 +186,7 @@ export function decodeResult(code) {
       if (!(byId.has(id) || /^own-[0-2]$/.test(id)) || !OUT[k] || !Object.values(POINTS).includes(points)) throw new Error('bad result');
       return { id, outcome: OUT[k], points };
     });
-    return { team: clean(o.t, 60), seed: o.s, name: clean(o.n, 60) || 'No name', date: o.d, results };
+    return { team: clean(o.t, 60), seed: o.s, name: clean(o.n, 60) || 'No name', date: o.d, by: clean(o.b, 60), results };
   } catch { return null; }
 }
 

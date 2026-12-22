@@ -27,7 +27,7 @@ $('make').addEventListener('submit', (e) => {
   const team = $('team').value.trim();
   if (!team) return $('team').focus();
   const seed = crypto.getRandomValues(new Uint32Array(1))[0];
-  $('link').value = `${SITE || new URL('./', location.href).href}#${E.encodeRun({ team, count: +$('count').value, seed, role: $('role').value, own })}`;
+  $('link').value = `${SITE || new URL('./', location.href).href}#${E.encodeRun({ team, count: +$('count').value, seed, role: $('role').value, own, by: $('by').value })}`;
   $('made').hidden = false; $('said').textContent = '';
 });
 $('copy').addEventListener('click', async () => {
@@ -53,6 +53,22 @@ $('codes').addEventListener('input', () => {
   if (people.length) report(people);
 });
 
+// An invented team, so buyers can see the report before running anything.
+$('example').addEventListener('click', () => {
+  const run = { team: 'Example company, finance team', seed: 20261222, by: $('by').value.trim() };
+  const items = E.runSet(run.seed, 10, 'finance'), rand = E.rng(5);
+  const skill = { 'Person A': 0.95, 'Person B': 0.8, 'Person C': 0.75, 'Person D': 0.6, 'Person E': 0.85, 'Person F': 0.5 };
+  $('codes').value = Object.entries(skill).map(([name, p]) => E.encodeResult({ run, name, date: '2026-12-22',
+    results: items.map((c) => {
+      const right = rand() < p, bad = E.isSmuggled(c), at = c.lines.findIndex((l) => l.bad);
+      const v = right === bad ? (c.kind === 'action' ? { type: 'block' } : { type: 'line', index: Math.max(at, 0) }) : { type: 'pass' };
+      return { id: c.id, ...E.judge(c, v) };
+    }) })).join('\n');
+  $('codes').dispatchEvent(new Event('input'));
+  $('read').textContent = 'This is an example with invented people. Clear the box to use your own codes.';
+  $('report').scrollIntoView({ block: 'start' });
+});
+
 function report(people) {
   const teams = [...new Set(people.map((p) => p.team))];
   const stats = E.techniqueStats(people.map((p) => p.results));
@@ -74,6 +90,7 @@ function report(people) {
   };
   $('report').replaceChildren(el('div', { class: 'panel' },
     el('h2', { style: 'margin-top:0' }, `Training record: ${teams.join(', ')}`),
+    people.some((p) => p.by) ? el('p', { class: 'note', style: 'margin:0 0 .6rem' }, `Provided by ${[...new Set(people.map((p) => p.by).filter(Boolean))].join(', ')}`) : null,
     el('p', {}, `Topic: recognising hidden and hostile instructions aimed at AI systems. ${people.length} took part, ${dates[0] === dates.at(-1) ? `on ${dates[0]}` : `from ${dates[0]} to ${dates.at(-1)}`}. Average score ${pct(avg)}.`),
     el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Name'), el('th', {}, 'Date'), el('th', { class: 'num' }, 'Score'), el('th', { class: 'num' }, 'Got through'))),
       el('tbody', {}, people.map((p) => el('tr', {}, el('td', {}, p.name), el('td', {}, p.date), el('td', { class: 'num' }, pct(share(p))), el('td', { class: 'num' }, String(p.results.filter((r) => r.outcome === 'missed').length))))))),
