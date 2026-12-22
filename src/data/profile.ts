@@ -15,7 +15,7 @@ export const person = {
   intro:
     'I work where security operations meets AI security. By day I test LLM applications for prompt injection, data leakage and unsafe agent integrations. In the evenings I contribute detection content and red-teaming tooling to open source, with work merged into Microsoft PyRIT, ONNX and the 0DIN AI Scanner.',
   seeking: 'AI security, SOC analyst and detection engineering roles in Ireland and the EU.',
-  workRights: 'Stamp 1G: full right to work in Ireland until November 2028.',
+  workRights: 'Stamp 1G: full right to work in Ireland until December 2028.',
   siteUrl: 'https://varunpoojari.github.io',
   links: [
     { label: 'GitHub', href: 'https://github.com/Varunpoojari', handle: 'Varunpoojari' },
