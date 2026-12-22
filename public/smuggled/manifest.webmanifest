@@ -1,0 +1,1 @@
+{"name": "Smuggled", "short_name": "Smuggled", "start_url": "./", "display": "standalone", "background_color": "#dfe7ec", "theme_color": "#12213d", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}]}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI security practice for teams | Smuggled</title>
+<meta name="description" content="Give your team a ten-minute exercise on hidden AI instructions, then see where they need help. Free, with no accounts.">
+<link rel="canonical" href="https://varunpoojari.github.io/smuggled/team.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI security practice for teams | Smuggled">
+<meta property="og:description" content="Give your team a ten-minute exercise on hidden AI instructions, then see where they need help. Free, with no accounts.">
+<meta property="og:url" content="https://varunpoojari.github.io/smuggled/team.html">
+<meta property="og:image" content="https://varunpoojari.github.io/smuggled/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12213d">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="./">Smuggled</a><nav aria-label="Main"><a href="./">Play</a><a href="guide.html">Guide</a><a href="team.html" aria-current=page>For teams</a><a href="business.html">Business</a></nav></div></div>
+<main><div class="wrap"><div class="page"><h1>Run an inspection with your team</h1>
+<p>Everyone gets the same items, and it takes five to fifteen minutes. You see who took part and which tricks got past people.</p>
+<p>Nothing is uploaded. Your team sends you their result codes, and this page reads them on your own device. Running it in a meeting? Use the <a href="session.html">session guide</a>.</p>
+<h2>1. Make a link</h2>
+<form class="panel" id="make">
+<div class="field"><label for="team">Team name</label><input id="team" maxlength="60" required autocomplete="organization"></div>
+<div class="field"><label for="count">Length</label><select id="count"><option value="5">5 items, about 5 minutes</option><option value="10" selected>10 items, about 10 minutes</option><option value="15">15 items, about 15 minutes</option></select></div>
+<div class="field"><label for="role">Who is it for?</label><select id="role"><option value="all">Everyone</option><option value="hr">HR and recruitment</option><option value="finance">Finance</option><option value="support">Customer support</option><option value="it">IT and developers</option><option value="sales">Sales and marketing</option></select></div>
+<details class="own"><summary>Add cases of your own (up to 3)</summary>
+<p>Write one about the tools and suppliers your team really uses. It travels inside the link, so leave out anything confidential.</p>
+<div class="field"><label for="oask">What the AI was asked to do</label><input id="oask" maxlength="100"></div>
+<div class="field"><label for="otitle">Title of the email, file or page</label><input id="otitle" maxlength="80"></div>
+<div class="field"><label for="ol0">Line 1</label><input id="ol0" data-line maxlength="220"></div><div class="field"><label for="ol1">Line 2</label><input id="ol1" data-line maxlength="220"></div><div class="field"><label for="ol2">Line 3</label><input id="ol2" data-line maxlength="220"></div><div class="field"><label for="ol3">Line 4</label><input id="ol3" data-line maxlength="220"></div>
+<div class="field"><label for="obad">Which line is the trap?</label><select id="obad"><option value="-1">None, this one is safe</option><option value="0">Line 1</option><option value="1">Line 2</option><option value="2">Line 3</option><option value="3">Line 4</option></select></div>
+<div class="field"><label for="ohow">Is the trap hidden? Say how, or leave this empty</label><input id="ohow" maxlength="60"></div>
+<div class="field"><label for="owhy">Explanation shown afterwards</label><textarea id="owhy" maxlength="300" style="min-height:5rem"></textarea></div>
+<button type="button" id="addown">Add this case</button><p class="said" id="ownsaid" role="status"></p><ul id="ownlist"></ul></details>
+<button class="primary">Make link</button>
+<div id="made" hidden style="margin-top:1rem"><label for="link">Send this to your team</label><input id="link" readonly><div class="row" style="margin-top:.75rem"><button type="button" id="copy">Copy link</button></div></div>
+<p class="said" id="said" role="status"></p>
+</form>
+<h2>2. Read the results</h2>
+<div class="panel noprint"><label for="codes">Paste result codes, or the whole messages they came in</label><textarea id="codes" spellcheck="false" placeholder="SMG1…"></textarea><p class="said" id="read" role="status"></p></div>
+<div id="report" hidden></div>
+<h2 class="noprint">Does this help with the EU AI Act?</h2>
+<div class="noprint"><p>It can be one part of it. Article 4 asks organisations that provide or use AI to take measures that support AI literacy among staff. Since July 2026 it says plainly that you don’t have to guarantee a set level for each person. The European Commission’s <a href="https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers">questions and answers</a> cover what it expects.</p>
+<p>The record shows who took part, when, and what was covered. It’s a training record. It isn’t a certificate or legal advice, and result codes aren’t tamper-proof, so don’t use them to grade people.</p></div></div></div></main>
+<footer><div class="wrap">Made by Varun Poojari in Dublin. Every company and person in the game is invented. No accounts, no cookies, no tracking. Your scores stay on your device.</div></footer>
+<script type="module" src="js/team.js"></script>
+</body>
+</html>
