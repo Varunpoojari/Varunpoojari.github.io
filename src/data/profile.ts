@@ -93,6 +93,16 @@ export const eras: Era[] = [
         links: [{ label: 'Cairn', href: 'https://cairn-iob6.onrender.com' }],
       },
       {
+        date: 'Dec 2026',
+        title: 'Recovering a wiped AI chat from memory',
+        body:
+          'A side project, separate from RakFort: a new command in MemHalfLife. Deleting a chat’s text leaves the model’s attention cache behind, which holds traces of every word in every layer. The tool rebuilds the conversation from those traces, checks a chat log against them and ranks which sentence most influenced the reply. In lab tests on two small open models it recovered all 85 wiped chats exactly, and 57 of 61 hijacked chats in full with 90% of memory pages overwritten, with no wrong words. GPU memory and larger models are untested.',
+        links: [
+          { label: 'Method, results and limits', href: 'https://github.com/Varunpoojari/memhalflife/blob/main/docs/AI_FORENSICS.md' },
+          { label: 'Repository', href: 'https://github.com/Varunpoojari/memhalflife' },
+        ],
+      },
+      {
         date: 'Nov – Dec 2026',
         title: 'Four fuzz harnesses merged into ONNX',
         body:
@@ -312,6 +322,7 @@ export const projects: Project[] = [
       'Scores Volatility 3 JSON automatically, fits decay curves with bootstrap 95% confidence intervals and handles right-censoring.',
       'A lab orchestrator resets, attacks and images EC2 machines on a schedule, with no-attack control runs.',
       'An acquisition-SLA simulator combines decay with measured latency; every image is SHA-256 hashed into an append-only custody log.',
+      'Rebuilds wiped LLM chats from the attention cache in a process dump, and checks chat logs against it (experimental).',
     ],
     stack: ['Python', 'Volatility 3', 'YARA', 'Statistics'],
     area: 'forensics',
@@ -622,7 +633,7 @@ export const matrix: Tactic[] = [
     id: 'forensics',
     name: 'Investigate',
     skills: [
-      { name: 'Memory forensics', evidence: ['MemHalfLife'] },
+      { name: 'Memory forensics', evidence: ['MemHalfLife', 'LLM chat recovery'] },
       { name: 'Volatility 3', evidence: ['MemHalfLife'] },
       { name: 'YARA', evidence: ['MemHalfLife', 'Malware Analysis Lab'] },
       { name: 'Static malware analysis', evidence: ['Malware Analysis Lab', 'Malware Classifier'] },
