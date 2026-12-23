@@ -2,6 +2,7 @@
 const COUNTRIES = {
   ie: {
     name: 'Ireland',
+    inst: 'bank or credit union',
     report: [
       { t: 'Report it to the Gardaí', d: 'Go to your local Garda station with your record from this page. Ask for a PULSE number, which is the Garda reference for your report. If you are in danger, call 999 or 112.' },
       { t: 'Forward the scam text to 7726', d: 'If it began with a text, forward it to 7726 so your mobile network can act on it.', when: ['clicked', 'code', 'card'] }
@@ -52,7 +53,7 @@ export function plan(code, picked) {
   if (picked.includes('remote')) s.push({ t: 'Cut the connection', d: 'Turn off Wi-Fi and mobile data on the device they got into, or switch it off. Use a different phone for the calls below.' });
   s.push({ t: 'Stop talking to them', d: 'Hang up and stop replying. Do not warn them. Do not send any more money, even if they promise a refund or threaten you.' });
   if (c.urgent && code === 'in' && has(picked, c.urgent.when)) s.push(c.urgent);
-  if (loss) s.push({ t: 'Call your bank', d: 'Use the number on the back of your card or in your bank’s app. Never use a number from a message or a web search. ' + (c.bank || 'Say you want to report fraud. Ask them to contact the receiving bank and try to stop the money. Get a reference number.') });
+  if (loss) s.push({ t: 'Call your ' + (c.inst || 'bank'), d: 'Use the number on the back of your card or in the official app. Never use a number from a message or a web search. ' + (c.bank || 'Say you want to report fraud. Ask them to contact the receiving bank and try to stop the money. Get a reference number.') });
   if (c.urgent && code === 'za') s.push(c.urgent);
   if (picked.includes('card')) s.push({ t: 'Block the card', d: 'Freeze it in your bank’s app if you can. Ask the bank to cancel it and dispute any payment you do not recognise.' });
   if (has(picked, ['code', 'remote', 'clicked'])) s.push({ t: 'Change your passwords, email first', d: 'Do it on a device the scammer never touched. Start with email, then your bank, then anything sharing the same password. Turn on two-step login and sign out other devices.' });
