@@ -43,6 +43,8 @@ label.f input,label.f textarea{display:block;width:100%;margin-top:.3rem;font:in
 footer{margin-top:3.5rem;border-top:1px solid var(--line);padding:1.5rem 0 3rem;font-size:1rem;color:var(--soft)}
 .sheet .line{border-bottom:1.5px solid var(--soft);height:2.6rem;margin-bottom:1rem}
 .sheet section{break-inside:avoid}
+body.sample{--go:#5a2a82;--go-ink:#fff}
+@media (prefers-color-scheme:dark){body.sample{--go:#d3b2f0;--go-ink:#24103a}}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{:root{--ink:#000;--soft:#333;--paper:#fff;--card:#fff;--line:#999;--go:#000}

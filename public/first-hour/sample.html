@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample: First Hour under a credit union’s own name</title>
+<meta name="description" content="A sample of First Hour with an invented credit union’s name, colours and fraud line.">
+<link rel="canonical" href="https://varunpoojari.github.io/first-hour/sample.html">
+<meta property="og:title" content="Sample: First Hour under a credit union’s own name">
+<meta property="og:description" content="A sample of First Hour with an invented credit union’s name, colours and fraud line.">
+<meta property="og:url" content="https://varunpoojari.github.io/first-hour/sample.html">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="sample" data-org="Example Credit Union" data-phone="Your fraud line goes here">
+<header><div class="wrap"><a class="brand" href="sample.html">Example Credit Union</a><nav aria-label="Main"><a href="./">Get help</a><a href="family.html">Family plan</a><a href="organisations.html">For organisations</a></nav></div></header>
+<main class="wrap">
+<div class="warn"><p><strong>This is a sample.</strong> Example Credit Union is invented and its phone number is not real. If you have been scammed, <a href="./">use the real page</a>.</p></div>
+<h1>Been scammed? Start here.</h1>
+<p class="lead">Acting fast gives you the best chance of stopping the money. Tell us what happened and get your steps in order.</p>
+<form id="triage">
+<input type="hidden" name="country" value="ie">
+<fieldset><legend>What happened? Tick all that apply.</legend><div class="opts"><label class="opt"><input type="checkbox" name="what" value="money"><span>I sent money</span></label><label class="opt"><input type="checkbox" name="what" value="card"><span>I gave my card details</span></label><label class="opt"><input type="checkbox" name="what" value="code"><span>I shared a password, PIN or code</span></label><label class="opt"><input type="checkbox" name="what" value="remote"><span>I let them onto my phone or computer</span></label><label class="opt"><input type="checkbox" name="what" value="id"><span>I sent ID documents</span></label><label class="opt"><input type="checkbox" name="what" value="voice"><span>It sounded or looked like someone I know</span></label><label class="opt"><input type="checkbox" name="what" value="clicked"><span>I only tapped a link or replied</span></label></div></fieldset>
+<p class="warn" id="need" tabindex="-1" hidden>Tick at least one thing that happened.</p>
+<button class="btn">Show my steps</button>
+<noscript><p class="warn">This page needs JavaScript. Without it: stop contact, call your bank on the number on your card, then report it to the police.</p></noscript>
+</form>
+<section id="result" hidden>
+<h2 id="plan-title" tabindex="-1">Your steps for <span id="where"></span></h2>
+<ol class="steps" id="steps"></ol>
+<div class="warn"><p><strong>Watch for the second scam.</strong> Someone may offer to get your money back for a fee. They are scammers too. We never charge for this, and neither do the police.</p></div>
+<h2>What to say when you call us</h2>
+<p>Fill in what you know and read it out, or copy it into your report. Never type a password, PIN or full card number here.</p>
+<form id="record"><label class="f">How much, and in what currency<input id="f-amount" autocomplete="off"></label><label class="f">Date and time<input id="f-when" autocomplete="off"></label><label class="f">How it was paid<input id="f-how" autocomplete="off"></label><label class="f">Who received it (name, account or number)<input id="f-to" autocomplete="off"></label><label class="f">Payment reference<input id="f-ref" autocomplete="off"></label><label class="f">What happened, in a sentence or two<textarea id="f-story" rows="3"></textarea></label></form>
+<pre class="script" id="script"></pre>
+<div class="row"><button class="btn" id="copy" type="button">Copy the words</button><button class="btn alt" id="print" type="button">Print or save as PDF</button></div>
+<p role="status" id="copied"></p>
+<p class="note" id="sources"></p>
+<p>It happens to careful people. When you have made the calls, <a href="family.html">make a plan with your family</a> so the next one fails.</p>
+</section>
+</main>
+<footer><div class="wrap">Made by Varun Poojari in Dublin. Independent: not a bank, the police or a government service. General guidance, not legal advice. Nothing you type here is sent or saved. Close the page and it is gone. <a href="mailto:varunrpoojari@gmail.com?subject=First%20Hour">Report a mistake</a></div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

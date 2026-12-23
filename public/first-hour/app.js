@@ -47,13 +47,13 @@ const COUNTRIES = {
 
 const has = (picked, keys) => !keys || keys.some(k => picked.includes(k));
 
-export function plan(code, picked) {
+export function plan(code, picked, org) {
   const c = COUNTRIES[code], s = [];
   const loss = has(picked, ['money', 'card', 'code', 'remote']);
   if (picked.includes('remote')) s.push({ t: 'Cut the connection', d: 'Turn off Wi-Fi and mobile data on the device they got into, or switch it off. Use a different phone for the calls below.' });
   s.push({ t: 'Stop talking to them', d: 'Hang up and stop replying. Do not warn them. Do not send any more money, even if they promise a refund or threaten you.' });
   if (c.urgent && code === 'in' && has(picked, c.urgent.when)) s.push(c.urgent);
-  if (loss) s.push({ t: 'Call your ' + (c.inst || 'bank'), d: 'Use the number on the back of your card or in the official app. Never use a number from a message or a web search. ' + (c.bank || 'Say you want to report fraud. Ask them to contact the receiving bank and try to stop the money. Get a reference number.') });
+  if (loss) s.push({ t: 'Call ' + (org ? org.name : 'your ' + (c.inst || 'bank')), num: org && org.phone, d: org ? 'This is our fraud line. Say you want to report fraud. Ask us to try to stop the money, and get a reference number.' : 'Use the number on the back of your card or in the official app. Never use a number from a message or a web search. ' + (c.bank || 'Say you want to report fraud. Ask them to contact the receiving bank and try to stop the money. Get a reference number.') });
   if (c.urgent && code === 'za') s.push(c.urgent);
   if (picked.includes('card')) s.push({ t: 'Block the card', d: 'Freeze it in your bank’s app if you can. Ask the bank to cancel it and dispute any payment you do not recognise.' });
   if (has(picked, ['code', 'remote', 'clicked'])) s.push({ t: 'Change your passwords, email first', d: 'Do it on a device the scammer never touched. Start with email, then your bank, then anything sharing the same password. Turn on two-step login and sign out other devices.' });
@@ -62,7 +62,7 @@ export function plan(code, picked) {
   if (picked.includes('voice')) s.push({ t: 'Ring the real person', d: 'Call them on the number you already had. A voice or video can be copied by AI. Then agree a family safe word for next time.' });
   s.push({ t: 'Save the evidence', d: 'Take screenshots of messages, numbers, web addresses and payment receipts before anything is deleted. Then fill in the record below.' });
   c.report.filter(r => has(picked, r.when)).forEach(r => s.push(r));
-  if (loss) s.push({ t: 'If the bank does not help', d: c.later });
+  if (loss) s.push(org ? { t: 'If you are unhappy with how we handle it', d: 'Complain to us in writing first. After that you can go to the Financial Services and Pensions Ombudsman (fspo.ie), which is free.' } : { t: 'If the bank does not help', d: c.later });
   return s;
 }
 
@@ -84,6 +84,7 @@ function el(tag, props = {}, ...kids) {
 
 function init() {
   const $ = id => document.getElementById(id), form = $('triage');
+  const o = document.body.dataset, org = o.org ? { name: o.org, phone: o.phone } : null;
   let code = 'ie';
   const fields = () => Object.fromEntries(['amount', 'when', 'how', 'to', 'ref', 'story'].map(k => [k, $('f-' + k).value]));
   const refresh = () => { $('script').textContent = script(code, fields()); };
@@ -94,11 +95,12 @@ function init() {
     if (!picked.length) { $('need').focus(); return; }
     code = d.get('country');
     const c = COUNTRIES[code];
-    $('steps').replaceChildren(...plan(code, picked).map((s, i) => {
+    $('steps').replaceChildren(...plan(code, picked, org).map((s, i) => {
       const id = 's' + i;
       return el('li', {}, el('input', { type: 'checkbox', id }), el('div', {},
         el('h3', {}, el('label', { htmlFor: id, textContent: s.t })),
         el('p', { textContent: s.d }),
+        s.num && el('p', { className: 'call', textContent: s.num }),
         s.tel && el('a', { className: 'call', href: 'tel:' + s.tel.replace(/\s/g, ''), textContent: 'Call ' + s.tel }),
         s.url && el('a', { href: s.url, rel: 'noopener', target: '_blank', textContent: 'Open ' + new URL(s.url).host.replace(/^www\./, '') })));
     }));
