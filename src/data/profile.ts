@@ -89,7 +89,7 @@ export const eras: Era[] = [
         date: 'Dec 2026',
         title: 'Cairn: an asset register for AI agents and MCP servers',
         body:
-          'A side project, separate from RakFort, now in early access. A read-only collector finds the AI agents, MCP servers and permission settings on laptops and in repositories. Thirteen rules flag risky set-ups such as exposed credentials or unpinned packages, and the results export as evidence mapped to NIS2, NIST CSF 2.0 and CyberFundamentals.',
+          'A side project, separate from RakFort, now in early access. A read-only collector finds the AI agents, MCP servers and permission settings on laptops and in repositories. Fourteen rules flag risky set-ups such as exposed credentials or unpinned packages, and the results export as evidence mapped to NIS2, NIST CSF 2.0 and CyberFundamentals.',
         links: [{ label: 'Cairn', href: 'https://cairn-iob6.onrender.com' }],
       },
       {

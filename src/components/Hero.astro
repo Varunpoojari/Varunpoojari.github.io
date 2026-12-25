@@ -6,6 +6,7 @@
  * The text underneath is always real and readable by assistive tech.
  */
 import { person } from '../data/profile';
+import CairnStack from './CairnStack.astro';
 import PrStatus from './PrStatus.astro';
 import type { PrState } from '../lib/live';
 
@@ -88,22 +89,7 @@ const introLines = [
     <span class="stamp" aria-hidden="true"><span>Merged</span><span class="stamp-sub">Verified upstream</span></span>
   </a>
 
-  <a class="exhibit-tag second" href="https://cairn-iob6.onrender.com" target="_blank" rel="noopener">
-    <span class="hole" aria-hidden="true"></span>
-    <span class="tag-kicker">
-      Exhibit B
-      <svg class="org-logo" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-        <ellipse cx="12" cy="18.5" rx="9.5" ry="3.5" />
-        <ellipse cx="11.5" cy="11.5" rx="6.8" ry="2.9" />
-        <ellipse cx="12.5" cy="5.6" rx="4" ry="2.4" />
-      </svg>
-    </span>
-    <span class="tag-title">Building Cairn</span>
-    <span class="tag-id mono">cairn-iob6.onrender.com</span>
-    <span class="tag-body">An asset register for AI agents and MCP servers, with evidence mapped to NIS2 and CyFun.</span>
-    <span class="tag-status"><span class="dot" aria-hidden="true"></span>Live demo</span>
-    <span class="stamp" aria-hidden="true"><span>Pilot</span><span class="stamp-sub">Early stage</span></span>
-  </a>
+  <CairnStack />
   </div>
 </header>
 
@@ -342,12 +328,13 @@ const introLines = [
     }
   }
 
-  /* Two tags: stacked beside the name on wide screens and on phones,
-     side by side in between. */
+  /* The PyRIT tag and the Cairn stones: stacked beside the name on wide
+     screens and on phones, side by side in between. */
   .tags {
     display: grid;
     gap: 1.5rem;
     justify-items: start;
+    align-items: end;
   }
   @media (min-width: 44rem) and (max-width: 71.99rem) {
     .tags {
@@ -370,11 +357,7 @@ const introLines = [
     transition: transform 200ms ease;
     max-width: 22rem;
   }
-  .exhibit-tag.second {
-    transform: rotate(1.5deg);
-  }
-  .exhibit-tag:hover,
-  .exhibit-tag.second:hover {
+  .exhibit-tag:hover {
     transform: rotate(0deg) translateY(-2px);
   }
   .exhibit-tag:focus-visible {
@@ -402,7 +385,7 @@ const introLines = [
     font-size: var(--t-xs);
     font-weight: 700;
   }
-  /* Microsoft's GitHub avatar (loaded from GitHub) and Cairn's stacked stones. */
+  /* Microsoft's own GitHub organisation avatar, loaded from GitHub. */
   .org-logo {
     width: 1.4rem;
     height: 1.4rem;
@@ -410,7 +393,6 @@ const introLines = [
     background: #fff;
     padding: 2px;
     flex: none;
-    fill: #1d5c57;
   }
   .tag-title {
     font-family: var(--display);
@@ -429,28 +411,6 @@ const introLines = [
   }
   .exhibit-tag :global(.pr-status) {
     color: var(--tag-ink);
-  }
-
-  /* Same shape as PrStatus, for something that isn't a pull request. */
-  .tag-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4em;
-    font-family: var(--display);
-    font-size: var(--t-xs);
-    font-weight: 600;
-    font-variation-settings: 'wdth' 100;
-    line-height: 1;
-    padding: 0.3em 0.55em;
-    border: 1px solid currentColor;
-    border-radius: 99px;
-    white-space: nowrap;
-  }
-  .tag-status .dot {
-    width: 0.5em;
-    height: 0.5em;
-    border-radius: 50%;
-    background: currentColor;
   }
 
   /* Rubber stamp: lands once, after the redaction bars have cleared. */
