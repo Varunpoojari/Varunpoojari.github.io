@@ -1,0 +1,153 @@
+---
+/**
+ * Cairn, shown as the thing it makes: a register of AI connections with a
+ * decision against each. Rows are taken from Cairn's public demo, whose
+ * company is fictional.
+ */
+const rows = [
+  { name: 'server-github', owner: 'Head of Engineering', state: 'approved' },
+  { name: 'desktop-commander', owner: 'Security lead', state: 'denied' },
+  { name: 'mcp/postgres', owner: 'No owner yet', state: 'pending' },
+];
+---
+
+<a class="cairn" href="https://cairn-iob6.onrender.com" target="_blank" rel="noopener">
+  <span class="pitch">
+    <span class="kicker">What I’m building</span>
+    <span class="title">Cairn</span>
+    <span class="body">Know every AI agent your company runs, who owns it, and prove it for NIS2.</span>
+    <span class="go">Try the live demo <span class="arrow" aria-hidden="true">→</span></span>
+  </span>
+  <span class="register" aria-hidden="true">
+    <span class="head"><span>AI asset register</span><span>Demo data</span></span>
+    {
+      rows.map((r, i) => (
+        <span class="row" style={`--i:${i}`}>
+          <span class="id">{r.name}</span>
+          <span class="owner">{r.owner}</span>
+          <span class={`state ${r.state}`}>{r.state}</span>
+        </span>
+      ))
+    }
+  </span>
+</a>
+
+<style>
+  .cairn {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    background: #10302d;
+    border: 1px solid #24524c;
+    border-radius: 3px;
+    color: #f1f6f5;
+    text-decoration: none;
+    overflow: hidden;
+  }
+  .pitch {
+    display: grid;
+    justify-items: start;
+    align-content: center;
+    padding: 1.5rem;
+  }
+  .kicker {
+    font-family: var(--display);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    color: #9cc7c0;
+  }
+  .title {
+    font-family: var(--display);
+    font-variation-settings: 'wdth' 118;
+    font-size: var(--t-xl);
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin: 0.15rem 0 0.4rem;
+  }
+  .body {
+    font-size: var(--t-sm);
+    line-height: 1.45;
+    color: #cfe0dd;
+    max-width: 24rem;
+  }
+  .go {
+    margin-top: 0.8rem;
+    font-family: var(--display);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    border-bottom: 1px solid #5f918a;
+    transition: border-color 120ms;
+  }
+  .cairn:hover .go { border-color: #f1f6f5; }
+  .arrow {
+    display: inline-block;
+    transition: transform 200ms ease;
+  }
+  .cairn:hover .arrow { transform: translateX(3px); }
+
+  .register {
+    display: grid;
+    align-content: center;
+    padding: 0.5rem 1.5rem;
+    background: #0b2422;
+    border-top: 1px solid #24524c;
+    font-size: var(--t-xs);
+  }
+  .head,
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 5rem;
+    align-items: center;
+    column-gap: 1rem;
+    padding: 0.6rem 0;
+  }
+  .head {
+    grid-template-columns: 1fr auto;
+    font-family: var(--display);
+    color: #9cc7c0;
+  }
+  .row { border-top: 1px solid #1d4540; }
+  .id {
+    font-family: var(--mono);
+    overflow-wrap: anywhere;
+  }
+  .owner {
+    display: none;
+    font-family: var(--display);
+    color: #a9c4c0;
+  }
+  .state {
+    justify-self: end;
+    padding: 0.3em 0.6em;
+    border-radius: 3px;
+    font-family: var(--display);
+    font-weight: 650;
+    line-height: 1;
+    /* Decisions come in one at a time, top to bottom. */
+    animation: decide 300ms ease-out calc(1500ms + var(--i) * 260ms) both;
+  }
+  .approved { background: #bfe6cd; color: #0f4a2a; }
+  .denied { background: #f6c9c4; color: #7a1a12; }
+  .pending { background: #f3dfae; color: #634200; }
+  @keyframes decide {
+    from { opacity: 0; transform: translateX(6px); }
+  }
+
+  @media (min-width: 40rem) {
+    .cairn { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+    .register {
+      border-top: 0;
+      border-left: 1px solid #24524c;
+    }
+  }
+  @media (min-width: 72rem) {
+    .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 5rem; }
+    .owner { display: block; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .state { animation: none; }
+    .arrow { transition: none; }
+    .cairn:hover .arrow { transform: none; }
+  }
+</style>

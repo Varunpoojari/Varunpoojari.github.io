@@ -6,7 +6,7 @@
  * The text underneath is always real and readable by assistive tech.
  */
 import { person } from '../data/profile';
-import CairnStack from './CairnStack.astro';
+import CairnPanel from './CairnPanel.astro';
 import PrStatus from './PrStatus.astro';
 import type { PrState } from '../lib/live';
 
@@ -66,7 +66,6 @@ const introLines = [
     </ul>
   </div>
 
-  <div class="tags">
   <a class="exhibit-tag" href="https://github.com/microsoft/PyRIT/pull/3028" target="_blank" rel="noopener">
     <span class="hole" aria-hidden="true"></span>
     <span class="tag-kicker">
@@ -89,8 +88,7 @@ const introLines = [
     <span class="stamp" aria-hidden="true"><span>Merged</span><span class="stamp-sub">Verified upstream</span></span>
   </a>
 
-  <CairnStack />
-  </div>
+  <CairnPanel />
 </header>
 
 <script>
@@ -325,20 +323,6 @@ const introLines = [
     .redact {
       animation: none;
       background: none;
-    }
-  }
-
-  /* The PyRIT tag and the Cairn stones: stacked beside the name on wide
-     screens and on phones, side by side in between. */
-  .tags {
-    display: grid;
-    gap: 1.5rem;
-    justify-items: start;
-    align-items: end;
-  }
-  @media (min-width: 44rem) and (max-width: 71.99rem) {
-    .tags {
-      grid-template-columns: repeat(2, minmax(0, 22rem));
     }
   }
 
